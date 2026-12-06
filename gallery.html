@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gallery | A1 Painters &amp; Property Maintenance | Adelaide</title>
+  <meta name="description" content="Browse completed projects by A1 Painters &amp; Property Maintenance — interior, exterior, roof restoration, drywall, commercial and heritage painting across Adelaide." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light only">
+  <meta name="robots" content="index, follow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---- Reuse the same CSS variables, reset, header, buttons, footer ---- */
+    :root{
+      color-scheme: light only;
+      --bg:#fdfdfd; --bg-alt:#f4f6f8; --bg-card:#ffffff;
+      --text:#334155; --heading:#0f172a; --muted:#64748b;
+      --orange:#F97316; --orange-hover:#EA580C;
+      --blue:#1E3A8A; --blue-hover:#172554;
+      --border:#e2e8f0;
+      --serif:'Playfair Display', Georgia, serif;
+      --sans:'Inter', -apple-system, sans-serif;
+      --max:1220px; --radius:20px;
+    }
+    *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+    html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+    body{ font-family:var(--sans); background:var(--bg); color:var(--text); line-height:1.75; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+    img{ max-width:100%; display:block; }
+    a{ color:inherit; text-decoration:none; }
+    button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+    h1,h2,h3,h4{ font-family:var(--serif); font-weight:700; line-height:1.15; letter-spacing:-.015em; color:var(--heading); }
+    .wrap{ width:min(100% - 3rem, var(--max)); margin-inline:auto; }
+    section{ position:relative; padding:clamp(4.5rem,9vw,7.5rem) 0; }
+    section[id]{ scroll-margin-top:110px; }
+
+    /* ---- Animations (copied from your other pages) ---- */
+    .anim-fade-up{ opacity:0; transform:translateY(40px); transition:opacity .8s ease-out, transform .8s ease-out; }
+    .anim-fade-in{ opacity:0; transition:opacity 1s ease-out; }
+    .anim-slide-left{ opacity:0; transform:translateX(-50px); transition:opacity .8s ease-out, transform .8s ease-out; }
+    .anim-slide-right{ opacity:0; transform:translateX(50px); transition:opacity .8s ease-out, transform .8s ease-out; }
+    .in-view{ opacity:1; transform:translate(0) !important; }
+    .delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+    .delay-4{transition-delay:.4s}.delay-5{transition-delay:.5s}.delay-6{transition-delay:.6s}
+
+    .eyebrow{ font-size:.72rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--orange); display:inline-flex; align-items:center; gap:.85rem; margin-bottom:1.3rem; }
+    .eyebrow::before{ content:''; width:34px; height:1px; background:var(--orange); }
+    .eyebrow.center::after{ content:''; width:34px; height:1px; background:var(--orange); }
+    .section-title{ font-size:clamp(2rem, 4.5vw, 3.4rem); margin-bottom:1.2rem; }
+    .section-title em{ font-style:italic; font-weight:500; color:var(--orange); }
+    .lede{ color:var(--muted); font-size:1.05rem; max-width:66ch; line-height:1.85; }
+    .sec-head{ max-width:760px; margin-bottom:3.5rem; }
+    .sec-head.center{ margin-inline:auto; text-align:center; }
+    .sec-head.center .lede{ margin-inline:auto; }
+
+    /* ---- Progress ---- */
+    #progress{ position:fixed; top:0; left:0; height:3px; width:0%; z-index:10000; background:var(--orange); transition:width .1s linear; }
+
+    /* ---- Header (identical to your other pages) ---- */
+    header{ position:fixed; top:0; left:0; right:0; z-index:9000; padding:1.1rem 0; transition:all .4s ease; border-bottom:1px solid transparent; background:transparent; }
+    header.scrolled{ background:rgba(255,255,255,.95); backdrop-filter:blur(20px); border-bottom-color:var(--border); padding:.7rem 0; box-shadow:0 4px 20px rgba(0,0,0,.03); }
+    .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+    .brand{ display:flex; align-items:center; gap:.9rem; flex-shrink:0; }
+    .logo-container{ width:52px; height:52px; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#fff; flex-shrink:0; }
+    .logo-container img{ width:100%; height:100%; object-fit:cover; object-position:top; }
+    .brand-text{ display:flex; flex-direction:column; line-height:1; }
+    .brand-text strong{ font-family:var(--serif); font-size:1.08rem; font-weight:700; color:var(--heading); }
+    .brand-text strong .amp{ color:var(--orange); font-style:italic; }
+    .brand-text em{ font-family:var(--sans); font-style:normal; font-size:.52rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--orange); margin-top:.36rem; }
+    .main-nav{ display:flex; align-items:center; gap:.5rem; }
+    .main-nav a{ font-family:var(--sans); font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--heading); padding:.6rem 1rem; border-radius:100px; transition:all .3s ease; position:relative; }
+    .main-nav a:hover{ color:var(--orange); background:rgba(249,115,22,.06); }
+    .main-nav a.active{ color:var(--orange); }
+    .main-nav a.active::after{ content:''; position:absolute; bottom:2px; left:50%; transform:translateX(-50%); width:18px; height:2px; background:var(--orange); border-radius:2px; }
+    .header-cta{ display:flex; align-items:center; gap:1rem; }
+
+    .btn{ display:inline-flex; align-items:center; justify-content:center; gap:.6rem; font-family:var(--sans); font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:1rem 1.9rem; border-radius:100px; transition:all .35s ease; white-space:nowrap; cursor:pointer; }
+    .btn svg{ width:15px; height:15px; flex-shrink:0; }
+    .btn-gold{ background:var(--orange); color:#fff; box-shadow:0 8px 24px -8px rgba(249,115,22,.6); }
+    .btn-gold:hover{ transform:translateY(-3px); background:var(--orange-hover); box-shadow:0 16px 40px -10px rgba(249,115,22,.8); }
+    .btn-ghost{ border:2px solid var(--border); color:var(--heading); background:transparent; }
+    .btn-ghost:hover{ border-color:var(--orange); color:var(--orange); transform:translateY(-3px); }
+    .btn-sm{ padding:.75rem 1.4rem; font-size:.68rem; }
+
+    /* ---- HERO ---- */
+    #hero-gallery{ min-height:55vh; display:flex; align-items:center; padding:11rem 0 5rem; position:relative; background:var(--bg); overflow:hidden; }
+    .grid-bg{ position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(rgba(249,115,22,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,.05) 1px, transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse 85% 65% at 50% 40%, #000 20%, transparent 78%); -webkit-mask-image:radial-gradient(ellipse 85% 65% at 50% 40%, #000 20%, transparent 78%); }
+    .hero-brushstroke{ position:absolute; top:10%; left:50%; transform:translateX(-50%); width:150%; max-width:1600px; z-index:1; pointer-events:none; opacity:.25; }
+    @media (max-width:860px){ .hero-brushstroke{ top:5%; opacity:.15; } }
+    .hero-copy h1{ font-size:clamp(2.4rem, 5.8vw, 4.7rem); font-weight:700; line-height:1.05; margin-bottom:1.6rem; letter-spacing:-.03em; }
+    .hero-copy h1 em{ font-style:italic; font-weight:500; color:var(--orange); }
+    .hero-copy p.sub{ font-size:1.08rem; color:var(--text); max-width:52ch; margin-bottom:2.4rem; line-height:1.9; }
+    .hero-copy p.sub b{ color:var(--orange); font-weight:700; }
+
+    /* ---- FILTER BAR ---- */
+    .filter-bar{ display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-bottom:3rem; }
+    .filter-btn{ font-family:var(--sans); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:.75rem 1.4rem; border-radius:100px; border:1px solid var(--border); background:var(--bg-card); color:var(--text); transition:all .3s ease; }
+    .filter-btn:hover{ border-color:var(--orange); color:var(--orange); transform:translateY(-2px); }
+    .filter-btn.active{ background:var(--orange); border-color:var(--orange); color:#fff; box-shadow:0 8px 20px -8px rgba(249,115,22,.6); }
+
+    /* ---- GALLERY GRID ---- */
+    .gallery-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; }
+    .gal{ display:block; color:inherit; }
+    .gal.hidden{ display:none; }
+    .gal-frame{ position:relative; aspect-ratio:4/5; border-radius:var(--radius); border:1px solid var(--border); background:var(--bg-alt); padding:14px; overflow:hidden; transition:all .4s ease; box-shadow:0 4px 15px rgba(0,0,0,.02); }
+    .gal:hover .gal-frame{ border-color:var(--orange); box-shadow:0 20px 40px -15px rgba(0,0,0,.12); transform:translateY(-6px); }
+    .gal-mat{ position:relative; width:100%; height:100%; border-radius:12px; overflow:hidden; background:var(--bg); }
+    .img-placeholder{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:repeating-linear-gradient(45deg, rgba(249,115,22,.08) 0 12px, transparent 12px 24px), #f8fafc; font-family:'Courier New', monospace; font-size:.72rem; font-weight:700; letter-spacing:.34em; text-transform:uppercase; color:var(--orange); text-indent:.34em; border:1.5px dashed rgba(249,115,22,.4); border-radius:inherit; pointer-events:none; z-index:1; }
+    .gal-mat .img-placeholder{ inset:0; border-radius:12px; }
+    .gal-mat > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
+    .gal-cap{ position:absolute; left:0; right:0; bottom:0; z-index:4; pointer-events:none; padding:1.4rem 1.4rem 1.2rem; background:linear-gradient(to top, rgba(255,255,255,.98) 0%, rgba(255,255,255,.8) 55%, transparent 100%); }
+    .gal-tag{ display:inline-block; font-size:.6rem; letter-spacing:.24em; text-transform:uppercase; color:var(--orange); font-weight:700; margin-bottom:.4rem; padding:.28rem .6rem; border:1px solid rgba(249,115,22,.3); border-radius:4px; background:rgba(249,115,22,.08); }
+    .gal-title{ font-family:var(--serif); font-size:1.1rem; color:var(--heading); font-weight:600; line-height:1.3; }
+    .gal-loc{ font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:.22rem; font-weight:700; }
+
+    /* ---- CTA / FOOTER (copy your existing styles) ---- */
+    footer{ background:#0f172a; padding:4rem 0 2rem; color:#94a3b8; }
+    .footer-grid{ display:grid; grid-template-columns:1.5fr 1fr 1fr 1.3fr; gap:2.8rem; padding-bottom:2.8rem; border-bottom:1px solid #1e293b; }
+    .footer-brand .brand-text strong{ color:#fff; }
+    .footer-brand p{ font-size:.86rem; line-height:1.85; margin:1.2rem 0 1.5rem; max-width:36ch; }
+    .footer-col h4{ font-family:var(--sans); font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:var(--orange); font-weight:700; margin-bottom:1.4rem; }
+    .footer-col ul{ list-style:none; display:flex; flex-direction:column; gap:.8rem; }
+    .footer-col a{ font-size:.86rem; transition:all .3s ease; display:inline-block; color:#94a3b8; }
+    .footer-col a:hover{ color:var(--orange); transform:translateX(4px); }
+    .footer-col p{ font-size:.86rem; line-height:1.85; }
+    .footer-bottom{ padding-top:1.7rem; display:flex; justify-content:space-between; align-items:center; gap:1.5rem; flex-wrap:wrap; font-size:.75rem; }
+    .footer-bottom p b{ color:#fff; font-weight:600; }
+
+    #top{ position:fixed; bottom:2rem; right:2rem; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:#fff; border:1px solid var(--border); box-shadow:0 10px 20px rgba(0,0,0,.1); z-index:8000; opacity:0; visibility:hidden; transform:translateY(16px); transition:all .35s ease; }
+    #top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+    #top:hover{ background:var(--orange); border-color:transparent; transform:translateY(-4px); }
+    #top svg{ width:17px; height:17px; color:var(--orange); }
+    #top:hover svg{ color:#fff; }
+
+    #mobile-bar{ display:none; position:fixed; bottom:0; left:0; right:0; z-index:8500; background:#fff; border-top:1px solid var(--border); padding:.7rem .9rem calc(.7rem + env(safe-area-inset-bottom)); gap:.7rem; box-shadow:0 -5px 20px rgba(0,0,0,.05); }
+    #mobile-bar a{ flex:1; display:flex; align-items:center; justify-content:center; gap:.5rem; padding:.85rem; border-radius:100px; font-size:.74rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+    #mobile-bar svg{ width:15px; height:15px; }
+    .mb-call{ background:var(--orange); color:#fff; }
+    .mb-quote{ border:1px solid var(--border); color:var(--heading); }
+
+    #google-rating-sticky{ position:fixed; bottom:2rem; left:2rem; z-index:8600; display:flex; align-items:center; gap:.75rem; padding:.85rem 1.25rem; background:#fff; border:1px solid var(--border); border-radius:16px; box-shadow:0 10px 30px -10px rgba(0,0,0,.15); transition:opacity .35s ease, transform .35s ease, visibility .35s ease; opacity:1; transform:translateY(0); visibility:visible; text-decoration:none; color:inherit; }
+    #google-rating-sticky.hidden{ opacity:0; transform:translateY(20px); visibility:hidden; }
+    #google-rating-sticky:hover{ box-shadow:0 15px 35px -10px rgba(0,0,0,.2); border-color:var(--orange); }
+    #google-rating-sticky .gr-stars{ color:var(--orange); font-size:1rem; letter-spacing:.1em; line-height:1; }
+    #google-rating-sticky .gr-meta{ display:flex; flex-direction:column; line-height:1.2; }
+    #google-rating-sticky .gr-num{ font-family:var(--serif); font-size:1.15rem; font-weight:700; color:var(--heading); }
+    #google-rating-sticky .gr-label{ font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+
+    #paint-trail-canvas{ position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
+
+    @media (max-width:1080px){
+      .footer-grid{ grid-template-columns:1fr 1fr; gap:2.2rem; }
+      .gallery-grid{ grid-template-columns:repeat(2, 1fr); }
+    }
+    @media (max-width:860px){
+      #mobile-bar{ display:flex; }
+      body{ padding-bottom:74px; }
+      #top{ bottom:6rem; right:1rem; }
+      .wrap{ width:min(100% - 2.2rem, var(--max)); }
+      .main-nav{ display:none; }
+      #google-rating-sticky{ bottom:5.5rem; left:1rem; padding:.7rem 1rem; }
+      #google-rating-sticky .gr-num{ font-size:1rem; }
+      #google-rating-sticky .gr-stars{ font-size:.85rem; }
+    }
+    @media (max-width:620px){
+      .gallery-grid, .footer-grid{ grid-template-columns:1fr; }
+      .brand-text em{ display:none; }
+      .brand-text strong{ font-size:.95rem; }
+      #google-rating-sticky{ bottom:5rem; left:.75rem; right:.75rem; justify-content:center; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+      .anim-fade-up,.anim-fade-in,.anim-slide-left,.anim-slide-right{ opacity:1 !important; transform:none !important; }
+      #paint-trail-canvas{ display:none; }
+      #google-rating-sticky{ transition:none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+<a href="#main" class="skip-link" style="position:absolute; top:-100px; padding:1rem; background:var(--orange); color:#fff;">Skip to content</a>
+
+<header id="header">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand" aria-label="A1 Painters and Property Maintenance — Home">
+      <div class="logo-container"><img src="logo.jpg" alt="A1 Painters Logo"></div>
+      <span class="brand-text">
+        <strong>A1 PAINTERS <span class="amp">&amp;</span></strong>
+        <em>Property Maintenance</em>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-cta">
+      <a href="contact.html" class="btn btn-gold btn-sm">
+        <span>Get a Free Quote</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section id="hero-gallery">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <svg class="hero-brushstroke" viewBox="0 0 1440 500" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="brushGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F97316"/>
+        <stop offset="25%" stop-color="#E11D48"/>
+        <stop offset="60%" stop-color="#8B5CF6"/>
+        <stop offset="100%" stop-color="#3B82F6"/>
+      </linearGradient>
+    </defs>
+    <path d="M-50,250 C 200,50 400,450 720,250 C 1040,50 1240,450 1500,250" stroke="url(#brushGradient)" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow anim-fade-up">Our Portfolio</span>
+      <h1 class="anim-fade-up delay-1">Every finish,<br><em>one place.</em></h1>
+      <p class="sub anim-fade-up delay-2">Browse completed projects across all six of our service areas — interior, exterior, roof restoration, drywall, commercial, and heritage. Filter below, or jump straight to a service page for full detail.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER + GRID -->
+<section id="gallery-all" style="padding-top:0;">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow center">Browse by Category</span>
+      <h2 class="section-title">Projects across <em>Adelaide</em></h2>
+      <p class="lede">Use the filter to narrow by service. Every project card links to the matching service detail page for the full story.</p>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar" role="tablist" aria-label="Filter gallery by service">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="interior">Interior</button>
+      <button class="filter-btn" data-filter="exterior">Exterior</button>
+      <button class="filter-btn" data-filter="roof">Roof</button>
+      <button class="filter-btn" data-filter="commercial">Commercial</button>
+      <button class="filter-btn" data-filter="heritage">Heritage</button>
+      <button class="filter-btn" data-filter="drywall">Drywall</button>
+    </div>
+
+    <!-- GRID — each card has data-category and links to its service page -->
+    <div class="gallery-grid" id="gallery-grid">
+
+      <!-- INTERIOR -->
+      <a href="services.html#interior-detail" class="gal anim-fade-up delay-1" data-category="interior">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Interior · North Adelaide</div>
+          <div class="gal-cap"><span class="gal-tag">Interior</span><div class="gal-title">Heritage Home Refresh</div><div class="gal-loc">North Adelaide</div></div>
+        </div></div>
+      </a>
+      <a href="services.html#interior-detail" class="gal anim-fade-up delay-2" data-category="interior">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Interior · Prospect</div>
+          <div class="gal-cap"><span class="gal-tag">Interior</span><div class="gal-title">Full Interior Repaint</div><div class="gal-loc">Prospect</div></div>
+        </div></div>
+      </a>
+
+      <!-- EXTERIOR -->
+      <a href="services.html#exterior-detail" class="gal anim-fade-up delay-3" data-category="exterior">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Exterior · Glenelg</div>
+          <div class="gal-cap"><span class="gal-tag">Exterior</span><div class="gal-title">Full Exterior Repaint</div><div class="gal-loc">Glenelg</div></div>
+        </div></div>
+      </a>
+      <a href="services.html#exterior-detail" class="gal anim-fade-up delay-1" data-category="exterior">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Exterior · Henley Beach</div>
+          <div class="gal-cap"><span class="gal-tag">Exterior</span><div class="gal-title">Coastal Weatherboard Refresh</div><div class="gal-loc">Henley Beach</div></div>
+        </div></div>
+      </a>
+
+      <!-- ROOF -->
+      <a href="services.html#roof-detail" class="gal anim-fade-up delay-2" data-category="roof">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Roof · Port Adelaide</div>
+          <div class="gal-cap"><span class="gal-tag">Roof</span><div class="gal-title">Tile Roof Restoration</div><div class="gal-loc">Port Adelaide</div></div>
+        </div></div>
+      </a>
+      <a href="services.html#roof-detail" class="gal anim-fade-up delay-3" data-category="roof">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Roof · Unley</div>
+          <div class="gal-cap"><span class="gal-tag">Roof</span><div class="gal-title">Metal Roof Recoating</div><div class="gal-loc">Unley</div></div>
+        </div></div>
+      </a>
+
+      <!-- COMMERCIAL -->
+      <a href="services.html#commercial-detail" class="gal anim-fade-up delay-1" data-category="commercial">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Commercial · Adelaide CBD</div>
+          <div class="gal-cap"><span class="gal-tag">Commercial</span><div class="gal-title">Commercial Interior Fit-Out</div><div class="gal-loc">Adelaide CBD</div></div>
+        </div></div>
+      </a>
+      <a href="services.html#commercial-detail" class="gal anim-fade-up delay-2" data-category="commercial">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Commercial · Norwood</div>
+          <div class="gal-cap"><span class="gal-tag">Commercial</span><div class="gal-title">Retail Shopfront Repaint</div><div class="gal-loc">Norwood</div></div>
+        </div></div>
+      </a>
+
+      <!-- HERITAGE -->
+      <a href="services.html#heritage-detail" class="gal anim-fade-up delay-3" data-category="heritage">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Heritage · Unley</div>
+          <div class="gal-cap"><span class="gal-tag">Heritage</span><div class="gal-title">Heritage Facade Repaint</div><div class="gal-loc">Unley</div></div>
+        </div></div>
+      </a>
+      <a href="services.html#heritage-detail" class="gal anim-fade-up delay-1" data-category="heritage">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Heritage · North Adelaide</div>
+          <div class="gal-cap"><span class="gal-tag">Heritage</span><div class="gal-title">Period Verandah Restoration</div><div class="gal-loc">North Adelaide</div></div>
+        </div></div>
+      </a>
+
+      <!-- DRYWALL -->
+      <a href="services.html#drywall-detail" class="gal anim-fade-up delay-2" data-category="drywall">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Drywall · Norwood</div>
+          <div class="gal-cap"><span class="gal-tag">Drywall</span><div class="gal-title">Drywall Repair &amp; Finish</div><div class="gal-loc">Norwood</div></div>
+        </div></div>
+      </a>
+      <a href="services.html#drywall-detail" class="gal anim-fade-up delay-3" data-category="drywall">
+        <div class="gal-frame"><div class="gal-mat">
+          <div class="img-placeholder">Drywall · Prospect</div>
+          <div class="gal-cap"><span class="gal-tag">Drywall</span><div class="gal-title">Water Damage Patch</div><div class="gal-loc">Prospect</div></div>
+        </div></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="padding:clamp(3.5rem,7vw,6rem) 0; text-align:center; background:var(--bg); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <h2 style="font-size:clamp(1.8rem,3.8vw,3rem); margin-bottom:1rem;">Want your project <em style="color:var(--orange);">in the gallery?</em></h2>
+    <p style="color:var(--text); max-width:58ch; margin:0 auto 2.2rem; font-size:1.05rem;">Call, message, or request a quote online. We'll take it from there.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="tel:+61469786255" class="btn btn-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 0469 786 255</a>
+      <a href="contact.html" class="btn btn-ghost">Request a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" style="margin-bottom:.8rem;">
+          <div class="logo-container"><img src="logo.jpg" alt="A1 Painters Logo"></div>
+          <span class="brand-text"><strong style="color:#fff;">A1 PAINTERS <span class="amp">&amp;</span></strong><em style="color:var(--orange);">Property Maintenance</em></span>
+        </div>
+        <p>Premium painting and property maintenance across Adelaide. Fourteen years of proper preparation, premium materials, and finishes that last.</p>
+        <p style="font-size:.8rem; color:#64748b;">Painting Licence BLD301972</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#interior-detail">Interior Painting</a></li>
+          <li><a href="services.html#exterior-detail">Exterior Painting</a></li>
+          <li><a href="services.html#roof-detail">Roof Restoration</a></li>
+          <li><a href="services.html#commercial-detail">Commercial Painting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About A1</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+61469786255">0469 786 255</a></li>
+          <li><a href="mailto:info@a1painters.com.au">info@a1painters.com.au</a></li>
+          <li><a href="contact.html">Adelaide, SA &amp; surrounds</a></li>
+        </ul>
+        <h4 style="margin-top:1.6rem;">Licence</h4>
+        <p style="font-size:.8rem;">BLD301972 · Fully Insured</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> <b>A1 Painters &amp; Property Maintenance</b>. All rights reserved.</p>
+      <p style="font-size:.72rem; color:#64748b;">Adelaide · Port Adelaide · West Adelaide</p>
+    </div>
+  </div>
+</footer>
+
+<a href="#hero-gallery" id="top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg></a>
+
+<div id="mobile-bar">
+  <a href="tel:+61469786255" class="mb-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call Now</a>
+  <a href="contact.html" class="mb-quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>Free Quote</a>
+</div>
+
+<a href="https://www.google.com/search?q=A1+Painters+and+Property+Maintenance+Adelaide+reviews" target="_blank" rel="noopener" id="google-rating-sticky" aria-label="5.0 Google Rating — view reviews">
+  <span class="gr-stars">★★★★★</span>
+  <span class="gr-meta"><span class="gr-num">5.0</span><span class="gr-label">Google Rating</span></span>
+</a>
+
+<canvas id="paint-trail-canvas"></canvas>
+
+<script>
+  (function () {
+    'use strict';
+    // ---- Year ----
+    var yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // ---- Header scroll ----
+    var header = document.getElementById('header');
+    window.addEventListener('scroll', function () {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ---- Progress bar ----
+    var progress = document.getElementById('progress');
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progress.style.width = pct + '%';
+    }, { passive: true });
+
+    // ---- Back-to-top ----
+    var topBtn = document.getElementById('top');
+    window.addEventListener('scroll', function () {
+      topBtn.classList.toggle('show', window.scrollY > 600);
+    }, { passive: true });
+
+    // ---- Intersection Observer for animations ----
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.anim-fade-up, .anim-fade-in, .anim-slide-left, .anim-slide-right').forEach(function (el) { observer.observe(el); });
+
+    // ---- FILTER LOGIC ----
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('#gallery-grid .gal');
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        // toggle active class
+        filterBtns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var filter = btn.getAttribute('data-filter');
+        cards.forEach(function (card) {
+          var match = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.classList.toggle('hidden', !match);
+          // re-trigger animation for visible cards (optional, feels snappy)
+          if (match) { card.classList.add('in-view'); }
+        });
+      });
+    });
+
+    // ---- Sticky Google rating hide/show ----
+    var stickyCard = document.getElementById('google-rating-sticky');
+    if (stickyCard) {
+      var lastScroll = window.pageYOffset || document.documentElement.scrollTop;
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          var current = window.pageYOffset || document.documentElement.scrollTop;
+          if (current > lastScroll && current > 200) { stickyCard.classList.remove('hidden'); }
+          else if (current < lastScroll && current > 200) { stickyCard.classList.add('hidden'); }
+          else if (current <= 200) { stickyCard.classList.remove('hidden'); }
+          lastScroll = current; ticking = false;
+        });
+      }, { passive: true });
+    }
+
+    // ---- Paint trail (same as other pages) ----
+    (function paintTrail() {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+      var canvas = document.getElementById('paint-trail-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var dpr = window.devicePixelRatio || 1;
+      var particles = [];
+      var hue = 25;
+      function resize() {
+        canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr;
+        canvas.style.width = window.innerWidth + 'px'; canvas.style.height = window.innerHeight + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize(); window.addEventListener('resize', resize);
+      function spawn(x, y) {
+        for (var i = 0; i < 2; i++) {
+          particles.push({ x: x + (Math.random()-0.5)*8, y: y + (Math.random()-0.5)*8,
+            vx: (Math.random()-0.5)*1.5, vy: (Math.random()-0.5)*1.5,
+            radius: 2 + Math.random()*4, life: 1, decay: 0.012 + Math.random()*0.015,
+            hue: hue + (Math.random()-0.5)*15 });
+        }
+      }
+      var lastX = null, lastY = null, moveThreshold = 8;
+      document.addEventListener('mousemove', function (e) {
+        var x = e.clientX, y = e.clientY;
+        if (lastX === null) { lastX = x; lastY = y; return; }
+        var dx = x - lastX, dy = y - lastY, dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist > moveThreshold) {
+          var steps = Math.min(Math.floor(dist / 4), 8);
+          for (var s = 0; s < steps; s++) { var t = s/steps; spawn(lastX + dx*t, lastY + dy*t); }
+          lastX = x; lastY = y;
+        }
+      }, { passive: true });
+      document.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) spawn(t.clientX, t.clientY); }, { passive: true });
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width/dpr, canvas.height/dpr);
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.x += p.vx; p.y += p.vy; p.vx *= 0.97; p.vy *= 0.97; p.life -= p.decay; p.radius *= 0.992;
+          if (p.life <= 0 || p.radius < 0.3) { particles.splice(i, 1); continue; }
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+          ctx.fillStyle = 'hsla(' + p.hue + ', 95%, 58%, ' + (p.life*0.7) + ')'; ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  })();
+</script>
+</body>
+</html>
