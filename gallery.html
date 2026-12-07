@@ -149,7 +149,6 @@
     #google-rating-sticky .gr-num{ font-family:var(--serif); font-size:1.15rem; font-weight:700; color:var(--heading); }
     #google-rating-sticky .gr-label{ font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); font-weight:700; }
 
-    #paint-trail-canvas{ position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; }
 
     @media (max-width:1080px){
       .footer-grid{ grid-template-columns:1fr 1fr; gap:2.2rem; }
@@ -170,12 +169,6 @@
       .brand-text em{ display:none; }
       .brand-text strong{ font-size:.95rem; }
       #google-rating-sticky{ bottom:5rem; left:.75rem; right:.75rem; justify-content:center; }
-    }
-    @media (prefers-reduced-motion: reduce){
-      *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
-      .anim-fade-up,.anim-fade-in,.anim-slide-left,.anim-slide-right{ opacity:1 !important; transform:none !important; }
-      #paint-trail-canvas{ display:none; }
-      #google-rating-sticky{ transition:none; }
     }
   </style>
 </head>
@@ -421,8 +414,6 @@
   <span class="gr-meta"><span class="gr-num">5.0</span><span class="gr-label">Google Rating</span></span>
 </a>
 
-<canvas id="paint-trail-canvas"></canvas>
-
 <script>
   (function () {
     'use strict';
@@ -493,56 +484,6 @@
         });
       }, { passive: true });
     }
-
-    // ---- Paint trail (same as other pages) ----
-    (function paintTrail() {
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) return;
-      var canvas = document.getElementById('paint-trail-canvas');
-      if (!canvas) return;
-      var ctx = canvas.getContext('2d');
-      var dpr = window.devicePixelRatio || 1;
-      var particles = [];
-      var hue = 25;
-      function resize() {
-        canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr;
-        canvas.style.width = window.innerWidth + 'px'; canvas.style.height = window.innerHeight + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resize(); window.addEventListener('resize', resize);
-      function spawn(x, y) {
-        for (var i = 0; i < 2; i++) {
-          particles.push({ x: x + (Math.random()-0.5)*8, y: y + (Math.random()-0.5)*8,
-            vx: (Math.random()-0.5)*1.5, vy: (Math.random()-0.5)*1.5,
-            radius: 2 + Math.random()*4, life: 1, decay: 0.012 + Math.random()*0.015,
-            hue: hue + (Math.random()-0.5)*15 });
-        }
-      }
-      var lastX = null, lastY = null, moveThreshold = 8;
-      document.addEventListener('mousemove', function (e) {
-        var x = e.clientX, y = e.clientY;
-        if (lastX === null) { lastX = x; lastY = y; return; }
-        var dx = x - lastX, dy = y - lastY, dist = Math.sqrt(dx*dx + dy*dy);
-        if (dist > moveThreshold) {
-          var steps = Math.min(Math.floor(dist / 4), 8);
-          for (var s = 0; s < steps; s++) { var t = s/steps; spawn(lastX + dx*t, lastY + dy*t); }
-          lastX = x; lastY = y;
-        }
-      }, { passive: true });
-      document.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) spawn(t.clientX, t.clientY); }, { passive: true });
-      function loop() {
-        ctx.clearRect(0, 0, canvas.width/dpr, canvas.height/dpr);
-        for (var i = particles.length - 1; i >= 0; i--) {
-          var p = particles[i];
-          p.x += p.vx; p.y += p.vy; p.vx *= 0.97; p.vy *= 0.97; p.life -= p.decay; p.radius *= 0.992;
-          if (p.life <= 0 || p.radius < 0.3) { particles.splice(i, 1); continue; }
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
-          ctx.fillStyle = 'hsla(' + p.hue + ', 95%, 58%, ' + (p.life*0.7) + ')'; ctx.fill();
-        }
-        requestAnimationFrame(loop);
-      }
-      loop();
-    })();
   })();
 </script>
 </body>
