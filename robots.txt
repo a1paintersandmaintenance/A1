@@ -1,0 +1,19 @@
+# Allow all standard search engines
+User-agent: *
+Allow: /
+
+# Explicitly allow AI Search Crawlers (AISO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Point to your sitemap
+Sitemap: https://www.a1paintersandmaintenance.com.au/sitemap.xml
